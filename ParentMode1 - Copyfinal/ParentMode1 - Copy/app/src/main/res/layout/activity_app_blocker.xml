@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F6F7FB"
+    android:padding="16dp">
+
+    <!-- TITLE -->
+    <TextView
+        android:id="@+id/titleBlocker"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="App Blocker"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#111827"/>
+
+    <!-- SUBTITLE -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Social apps blocked after 1 hour usage"
+        android:textSize="13sp"
+        android:textColor="#6B7280"
+        android:layout_marginTop="4dp"/>
+
+    <!-- COUNT -->
+    <TextView
+        android:id="@+id/tvBlockedCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0 Apps Blocked"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#EF4444"
+        android:layout_marginTop="12dp"/>
+
+    <!-- LIST -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerBlockedApps"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp"/>
+</LinearLayout>

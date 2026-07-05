@@ -1,0 +1,1495 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9FAFB">
+
+    <!-- ══════════════════════════ PERMISSION OVERLAY ══════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/layoutPermission"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp"
+        android:visibility="gone"
+        android:background="#F9FAFB">
+
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@android:drawable/ic_menu_manage"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Permission Required"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#111827"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Productivity Analysis needs Usage Access permission to show your real screen time and app usage data."
+            android:textSize="14sp"
+            android:textColor="#6B7280"
+            android:gravity="center"
+            android:layout_marginBottom="28dp"/>
+
+        <Button
+            android:id="@+id/btnGrantPermission"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Grant Permission"
+            android:backgroundTint="#4F46E5"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            app:cornerRadius="12dp"/>
+    </LinearLayout>
+
+    <!-- ══════════════════════════ MAIN SCROLL CONTENT ══════════════════════════ -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- ──────────────── TOP BAR ──────────────── -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:background="#FFFFFF"
+                android:elevation="4dp">
+
+
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="PRODUCTIVITY ANALYSIS"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#111827"
+                    android:letterSpacing="0.08"
+                    android:gravity="center"/>
+
+
+            </LinearLayout>
+
+            <!-- ──────────────── INSIGHTS CARD ──────────────── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardInsights"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Header row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="4dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Daily Insights"
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                            android:textColor="#111827"/>
+
+                        <!-- Risk chip -->
+                        <TextView
+                            android:id="@+id/tvRiskLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:text="LOW RISK"
+                            android:textSize="11sp"
+                            android:textColor="#22C55E"
+                            android:gravity="center"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:background="@drawable/bg_chip_green"
+                            android:layout_marginEnd="8dp"/>
+
+                        <TextView
+                            android:id="@+id/tvScoreValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="92 Score"
+                            android:textSize="13sp"
+                            android:textColor="#6B7280"/>
+                    </LinearLayout>
+
+                    <!-- Peak hours subtitle -->
+                    <TextView
+                        android:id="@+id/tvPeakHours"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Your cognitive peak is between 10 AM – 2 PM today."
+                        android:textSize="13sp"
+                        android:textColor="#6B7280"
+                        android:layout_marginBottom="16dp"/>
+
+                    <!-- Status Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="CURRENT STATUS"
+                                android:textSize="10sp"
+                                android:textColor="#9CA3AF"
+                                android:letterSpacing="0.1"
+                                android:layout_marginBottom="4dp"/>
+
+                            <TextView
+                                android:id="@+id/tvStatusMode"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Deep Work Mode"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#111827"
+                                android:layout_marginBottom="8dp"/>
+
+                            <!-- Screen count chip -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:background="#EEF2FF"
+                                android:paddingStart="10dp"
+                                android:paddingEnd="10dp"
+                                android:layout_marginBottom="10dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="📱 "
+                                    android:textSize="12sp"/>
+
+                                <TextView
+                                    android:id="@+id/tvScreenOnCount"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="8 unlocks today"
+                                    android:textSize="12sp"
+                                    android:textColor="#4F46E5"/>
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tvFocusAnalysis"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Your focus alignment is high today. Decision-tree analysis suggests optimal cognitive peak until 4 PM."
+                                android:textSize="12sp"
+                                android:textColor="#6B7280"
+                                android:lineSpacingExtra="2dp"/>
+                        </LinearLayout>
+
+                        <!-- Circular score + score text stacked -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:layout_marginStart="12dp">
+
+                            <com.example.parentmode.productive.CircularProgressView
+                                android:id="@+id/circularProgress"
+                                android:layout_width="72dp"
+                                android:layout_height="72dp"/>
+
+                            <TextView
+                                android:id="@+id/tvFocusScore"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="92"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#0F1B2D"
+                                android:gravity="center"
+                                android:layout_marginTop="4dp"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="#F0F2F5"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"/>
+
+                    <!-- Metrics Row: Focus Time | Distractions -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Focus Time -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="4dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="🎯 "
+                                    android:textSize="14sp"/>
+
+                                <TextView
+                                    android:id="@+id/tvFocusChange"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="+12%"
+                                    android:textSize="12sp"
+                                    android:textColor="#1DB954"/>
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="FOCUS TIME"
+                                android:textSize="10sp"
+                                android:textColor="#A0ABBE"
+                                android:letterSpacing="0.08"
+                                android:layout_marginBottom="2dp"/>
+
+                            <TextView
+                                android:id="@+id/tvFocusTime"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="4.5 hrs"
+                                android:textSize="26sp"
+                                android:textStyle="bold"
+                                android:textColor="#0F1B2D"/>
+                        </LinearLayout>
+
+                        <!-- Distractions -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:layout_marginBottom="4dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="⚡ "
+                                    android:textSize="14sp"/>
+
+                                <TextView
+                                    android:id="@+id/tvDistractionChange"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="-5%"
+                                    android:textSize="12sp"
+                                    android:textColor="#FF4757"/>
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="DISTRACTIONS"
+                                android:textSize="10sp"
+                                android:textColor="#A0ABBE"
+                                android:letterSpacing="0.08"
+                                android:layout_marginBottom="2dp"/>
+
+                            <TextView
+                                android:id="@+id/tvDistractionTime"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1.2 hrs"
+                                android:textSize="26sp"
+                                android:textStyle="bold"
+                                android:textColor="#0F1B2D"/>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ──────────────── SECTION: CORE TARGETS ──────────────── -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="CORE TARGETS"
+                android:textSize="12sp"
+                android:textColor="#A0ABBE"
+                android:letterSpacing="0.1"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- Study Focus Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardStudyFocus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#0F1B2D">
+
+                <!-- FIX: was self-closing />. Now properly opened and closed. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="📚  Study Focus"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:text="Today"
+                            android:textSize="11sp"
+                            android:textColor="#A0ABBE"
+                            android:gravity="center"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="#333333"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="16dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="HOURS FOCUSED"
+                                android:textSize="10sp"
+                                android:textColor="#607090"
+                                android:letterSpacing="0.08"
+                                android:layout_marginBottom="4dp"/>
+
+                            <TextView
+                                android:id="@+id/tvStudyHoursFocused"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="6.2 hrs"
+                                android:textSize="32sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF"/>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="DAILY AVERAGE"
+                                android:textSize="10sp"
+                                android:textColor="#607090"
+                                android:letterSpacing="0.08"
+                                android:layout_marginBottom="4dp"/>
+
+                            <TextView
+                                android:id="@+id/tvStudyDailyAvg"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="4.8 hrs"
+                                android:textSize="32sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Goal Progress"
+                            android:textSize="13sp"
+                            android:textColor="#A0ABBE"/>
+
+                        <TextView
+                            android:id="@+id/tvStudyGoalPercent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="82%"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#1A6BFF"/>
+                    </LinearLayout>
+
+                    <!-- FIX: ID renamed from progressStudyGoal1 (kept) -->
+                    <ProgressBar
+                        android:id="@+id/progressStudyGoal1"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:progress="80"
+                        android:max="100"
+                        android:progressTint="#2196F3"
+                        android:background="#1E3A5F"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ToDo Focus Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardTodo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="⏱  ToDo Focus"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F1B2D"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:text="Weekly"
+                            android:textSize="11sp"
+                            android:textColor="#1A6BFF"
+                            android:gravity="center"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:background="#E3F0FF"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="COMPLETED"
+                                android:textSize="10sp"
+                                android:textColor="#A0ABBE"
+                                android:layout_marginBottom="4dp"/>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:background="@android:color/holo_blue_light"
+                                    android:layout_marginEnd="6dp"/>
+
+                                <TextView
+                                    android:id="@+id/tvTodoCompleted"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="12.5 hrs"
+                                    android:textSize="22sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#0F1B2D"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="PENDING"
+                                android:textSize="10sp"
+                                android:textColor="#A0ABBE"
+                                android:layout_marginBottom="4dp"/>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical">
+
+                                <View
+                                    android:layout_width="10dp"
+                                    android:layout_height="10dp"
+                                    android:background="@android:color/darker_gray"
+                                    android:layout_marginEnd="6dp"/>
+
+                                <TextView
+                                    android:id="@+id/tvTodoPending"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="4.2 hrs"
+                                    android:textSize="22sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#0F1B2D"/>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvTodoPercent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="75%"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="#1A6BFF"
+                            android:layout_gravity="center_vertical"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvAddTask"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:text="⊕  Add New Task"
+                        android:textSize="14sp"
+                        android:textColor="#1A6BFF"
+                        android:gravity="center"
+                        android:background="@android:color/transparent"
+                        android:layout_marginTop="12dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ──────────────── HOURLY DISTRIBUTION ──────────────── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardHourly"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="4dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="HOURLY DISTRIBUTION"
+                            android:textSize="12sp"
+                            android:textColor="#A0ABBE"
+                            android:letterSpacing="0.08"/>
+
+                        <TextView
+                            android:id="@+id/tvHistoryHourly"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="History ›"
+                            android:textSize="13sp"
+                            android:textColor="#1A6BFF"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="REAL-TIME ALLOCATION"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F1B2D"/>
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:background="@android:color/holo_green_light"
+                            android:layout_marginEnd="4dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Live Update"
+                            android:textSize="11sp"
+                            android:textColor="#1DB954"/>
+                    </LinearLayout>
+
+                    <com.example.parentmode.productive.HourlyBarChartView
+                        android:id="@+id/hourlyBarChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_marginBottom="12dp"/>
+
+                    <!-- Legend -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:background="@android:color/holo_blue_light"
+                            android:layout_marginEnd="4dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Productive"
+                            android:textSize="12sp"
+                            android:textColor="#6B7A99"
+                            android:layout_marginEnd="16dp"/>
+
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:background="#03A9F4"
+                            android:layout_marginEnd="4dp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Unproductive"
+                            android:textSize="12sp"
+                            android:textColor="#6B7A99"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ──────────────── PERFORMANCE HISTORY ──────────────── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardWeekly"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="PERFORMANCE HISTORY"
+                        android:textSize="12sp"
+                        android:textColor="#A0ABBE"
+                        android:letterSpacing="0.08"
+                        android:layout_marginBottom="8dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Weekly Overview"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F1B2D"/>
+
+                        <TextView
+                            android:id="@+id/tvWeeklyAvg"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Avg: 4.6h"
+                            android:textSize="13sp"
+                            android:textColor="#1A6BFF"/>
+                    </LinearLayout>
+
+                    <com.example.parentmode.productive.WeeklyLineChartView
+                        android:id="@+id/weeklyLineChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_marginBottom="8dp"/>
+
+                    <!-- Insight row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="#F1F3F6"
+                        android:padding="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📉 "
+                            android:textSize="14sp"/>
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Total usage dropped by 14% since last Monday."
+                            android:textSize="12sp"
+                            android:textColor="#6B7A99"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ──────────────── YOUTUBE CLASSIFICATION ──────────────── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardYouTube"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="▶️  YouTube Analysis"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F1B2D"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="end">
+
+                            <TextView
+                                android:id="@+id/tvYouTubeTotalTime"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="2.4 hrs"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#FF0000"/>
+
+                            <TextView
+                                android:id="@+id/tvYouTubeLaunches"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="12 opens"
+                                android:textSize="11sp"
+                                android:textColor="#A0ABBE"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Education row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🎓 Education"
+                            android:textSize="13sp"
+                            android:textColor="#0F1B2D"
+                            android:layout_marginEnd="8dp"
+                            android:minWidth="120dp"/>
+
+                        <!-- FIX: ID was progressYouTubeEdu (kept correct) -->
+                        <ProgressBar
+                            android:id="@+id/progressYouTubeEdu"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:progress="35"
+                            android:max="100"
+                            android:progressTint="#1DB954"
+                            android:background="#E0E0E0"/>
+
+                        <TextView
+                            android:id="@+id/tvYouTubeEdu"
+                            android:layout_width="60dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="50 min"
+                            android:textSize="12sp"
+                            android:textColor="#1DB954"/>
+                    </LinearLayout>
+
+                    <!-- Entertainment row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🎬 Entertainment"
+                            android:textSize="13sp"
+                            android:textColor="#0F1B2D"
+                            android:layout_marginEnd="8dp"
+                            android:minWidth="120dp"/>
+
+                        <!-- FIX: was progressStudyGoal2 → renamed to progressYouTubeEnt -->
+                        <ProgressBar
+                            android:id="@+id/progressYouTubeEnt"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:progress="50"
+                            android:max="100"
+                            android:progressTint="#FF4757"
+                            android:background="#E0E0E0"/>
+
+                        <TextView
+                            android:id="@+id/tvYouTubeEnt"
+                            android:layout_width="60dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="1.2 hrs"
+                            android:textSize="12sp"
+                            android:textColor="#FF4757"/>
+                    </LinearLayout>
+
+                    <!-- Shorts row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="⚡ Shorts"
+                            android:textSize="13sp"
+                            android:textColor="#0F1B2D"
+                            android:layout_marginEnd="8dp"
+                            android:minWidth="120dp"/>
+
+                        <!-- FIX: was progressStudyGoalMonthly → renamed to progressYouTubeShorts -->
+                        <ProgressBar
+                            android:id="@+id/progressYouTubeShorts"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:progress="15"
+                            android:max="100"
+                            android:progressTint="#FFA502"
+                            android:background="#E0E0E0"/>
+
+                        <TextView
+                            android:id="@+id/tvYouTubeShorts"
+                            android:layout_width="60dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="22 min"
+                            android:textSize="12sp"
+                            android:textColor="#FFA502"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ──────────────── SOCIAL MEDIA BREAKDOWN ──────────────── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardSocial"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="📱  Social Media"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F1B2D"/>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="end">
+
+                            <TextView
+                                android:id="@+id/tvSocialTotal"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1.8 hrs"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#FF4757"/>
+
+                            <TextView
+                                android:id="@+id/tvSocialAppCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="4 apps"
+                                android:textSize="11sp"
+                                android:textColor="#A0ABBE"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Social 1 -->
+                    <LinearLayout
+                        android:id="@+id/layoutSocial1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/tvSocial1Name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Instagram"
+                            android:textSize="13sp"
+                            android:textColor="#0F1B2D"
+                            android:minWidth="100dp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <!-- FIX: was progressStudyGoal3 → renamed to progressSocial1 -->
+                        <ProgressBar
+                            android:id="@+id/progressSocial1"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:progress="50"
+                            android:max="100"
+                            android:progressTint="#2196F3"
+                            android:background="#E0E0E0"/>
+
+                        <TextView
+                            android:id="@+id/tvSocial1Time"
+                            android:layout_width="55dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="45 min"
+                            android:textSize="12sp"
+                            android:textColor="#6B7A99"/>
+                    </LinearLayout>
+
+                    <!-- Social 2 -->
+                    <LinearLayout
+                        android:id="@+id/layoutSocial2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/tvSocial2Name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Twitter"
+                            android:textSize="13sp"
+                            android:textColor="#0F1B2D"
+                            android:minWidth="100dp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <!-- FIX: was progressStudyGoal4 → renamed to progressSocial2 -->
+                        <ProgressBar
+                            android:id="@+id/progressSocial2"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:progress="35"
+                            android:max="100"
+                            android:progressTint="#2196F3"
+                            android:background="#E0E0E0"/>
+
+                        <TextView
+                            android:id="@+id/tvSocial2Time"
+                            android:layout_width="55dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="30 min"
+                            android:textSize="12sp"
+                            android:textColor="#6B7A99"/>
+                    </LinearLayout>
+
+                    <!-- Social 3 -->
+                    <LinearLayout
+                        android:id="@+id/layoutSocial3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/tvSocial3Name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Facebook"
+                            android:textSize="13sp"
+                            android:textColor="#0F1B2D"
+                            android:minWidth="100dp"
+                            android:layout_marginEnd="8dp"/>
+
+                        <!-- FIX: was progressStudyGoal → renamed to progressSocial3 -->
+                        <ProgressBar
+                            android:id="@+id/progressSocial3"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="8dp"
+                            android:layout_weight="1"
+                            android:progress="20"
+                            android:max="100"
+                            android:progressTint="#2196F3"
+                            android:background="#E0E0E0"/>
+
+                        <TextView
+                            android:id="@+id/tvSocial3Time"
+                            android:layout_width="55dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="end"
+                            android:text="20 min"
+                            android:textSize="12sp"
+                            android:textColor="#6B7A99"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ──────────────── CATEGORY PROGRESS ──────────────── -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="16dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="CATEGORY PROGRESS"
+                            android:textSize="12sp"
+                            android:textColor="#A0ABBE"
+                            android:letterSpacing="0.08"/>
+
+                        <TextView
+                            android:id="@+id/tvViewAllCategories"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="View All ›"
+                            android:textSize="13sp"
+                            android:textColor="#1A6BFF"/>
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvCategoryProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:itemCount="4"
+                        tools:listitem="@layout/item_category_progress"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ──────────────── APP USAGE LIST ──────────────── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardAppUsage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="TOP APP USAGE"
+                        android:textSize="12sp"
+                        android:textColor="#A0ABBE"
+                        android:letterSpacing="0.08"
+                        android:layout_marginBottom="16dp"/>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvAppUsage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:itemCount="5"
+                        tools:listitem="@layout/item_app_usage"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <!-- ═══════════════════════════════════════ -->
+    <!--           FOOTER NAVIGATION             -->
+    <!-- ═══════════════════════════════════════ -->
+    <LinearLayout
+        android:id="@+id/footer_nav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:background="#FFFFFF"
+        android:elevation="10dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+        <!-- HOME (active) -->
+        <LinearLayout
+            android:id="@+id/nav_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_home"
+                app:tint="#7A9CC0"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home"
+                android:textSize="10sp"
+                android:textColor="#7A9CC0"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <!-- TODO -->
+        <LinearLayout
+            android:id="@+id/nav_todo"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_schedule"
+                app:tint="#7A9CC0"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="To-Do"
+                android:textSize="10sp"
+                android:textColor="#7A9CC0"/>
+        </LinearLayout>
+        <!-- USAGE -->
+        <LinearLayout
+            android:id="@+id/nav_usage"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_schedule"
+                app:tint="#7A9CC0"/>
+            <TextView
+                android:text="Usage"
+                android:textSize="10sp"
+                android:textColor="#7A9CC0"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- PRODUCTIVE -->
+        <LinearLayout
+            android:id="@+id/nav_productive"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_productive"
+                app:tint="#2979FF"/>
+            <TextView
+                android:text="Productive"
+                android:textSize="10sp"
+                android:textColor="#2979FF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <!-- INSIGHTS -->
+        <LinearLayout
+            android:id="@+id/nav_insights"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_insights"
+                app:tint="#7A9CC0"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Insights"
+                android:textSize="10sp"
+                android:textColor="#7A9CC0"/>
+        </LinearLayout>
+
+        <!-- REWARDS -->
+        <LinearLayout
+            android:id="@+id/nav_rewards"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@android:drawable/btn_star"
+                app:tint="#7A9CC0"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Rewards"
+                android:textSize="10sp"
+                android:textColor="#7A9CC0"/>
+        </LinearLayout>
+
+        <!-- PROFILE -->
+        <LinearLayout
+            android:id="@+id/nav_profile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_profile"
+                app:tint="#7A9CC0"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Profile"
+                android:textSize="10sp"
+                android:textColor="#7A9CC0"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

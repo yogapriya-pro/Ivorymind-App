@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FAFBFD">
+
+    <!-- Outer Dark Circle -->
+    <View
+        android:id="@+id/outerCircle"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_centerInParent="true"
+        android:background="@drawable/circle_outer" />
+
+    <!-- Inner Circle -->
+    <View
+        android:id="@+id/innerCircle"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_centerInParent="true"
+        android:background="@drawable/circle_inner" />
+
+    <!-- Thunder Icon -->
+    <ImageView
+        android:id="@+id/thunderIcon"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_centerInParent="true"
+        android:src="@drawable/ic_small_lightning"
+        app:tint="#1E2A5E"
+        android:scaleType="centerInside"/>
+
+    <!-- App Name -->
+    <TextView
+        android:id="@+id/appName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="IvoryMind"
+        android:textColor="#1E2A5E"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/thunderIcon"
+        android:layout_marginTop="6dp"/>
+
+</RelativeLayout>

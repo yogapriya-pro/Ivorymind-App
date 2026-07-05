@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "704461611537",
+    "project_id": "parentmode-7ac0a",
+    "storage_bucket": "parentmode-7ac0a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:704461611537:android:b98afb1ce20c2fddf107b0",
+        "android_client_info": {
+          "package_name": "com.example.parentmode"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtRKxssNyjD9aq1ULDYF5PwlVxkNMDnxo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Custom theme attributes for Dark/Light switching -->
+    <attr name="colorPageBackground"
+        format="color"/>
+    <attr name="colorCardBackground"
+        format="color"/>
+    <attr name="colorNavBackground"
+        format="color"/>
+    <attr name="colorTitleText"
+        format="color"/>
+    <attr name="colorSubText"
+        format="color"/>
+    <attr name="colorAccent"
+        format="color"/>
+    <attr name="colorAccentBackground"
+        format="color"/>
+    <attr name="colorChipBackground"
+        format="color"/>
+    <attr name="colorProgressBackground"
+        format="color"/>
+    <attr name="colorNavIcon"
+        format="color"/>
+    <attr name="colorIconTint"
+        format="color"/>
+</resources>

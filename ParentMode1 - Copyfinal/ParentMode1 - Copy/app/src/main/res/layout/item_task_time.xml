@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground">
+
+    <!-- Task Title -->
+    <TextView
+        android:id="@+id/tvTaskTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Task Title"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"/>
+
+    <!-- Task Time -->
+    <TextView
+        android:id="@+id/tvTaskTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="HH:mm - HH:mm"
+        android:textSize="14sp"
+        android:textColor="#BBBBBB"
+        android:layout_marginTop="4dp"/>
+</LinearLayout>

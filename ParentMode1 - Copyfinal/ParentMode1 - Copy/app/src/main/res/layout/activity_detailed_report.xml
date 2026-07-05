@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F0F1F8"
+    tools:context=".DetailedReportActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="15dp">
+
+        <!-- ══════════════════════════════════════
+             TITLE ROW
+        ══════════════════════════════════════ -->
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:text="App Activity"
+            android:textSize="28sp"
+            android:textColor="#111111"
+            android:textStyle="bold" />
+
+        <!-- ══════════════════════════════════════
+             SCREEN TIME / UNLOCKS PILL
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardFilter"
+            android:layout_width="200dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="22dp"
+            app:cardCornerRadius="25dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#DDE3FF">
+
+            <LinearLayout
+                android:id="@+id/layoutFilter"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtFilter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Screen Time"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="#111111" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_marginStart="6dp"
+                    android:src="@android:drawable/arrow_down_float"
+                    app:tint="#333333" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             TOTAL TIME
+        ══════════════════════════════════════ -->
+        <TextView
+            android:id="@+id/txtTotalTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:text="0h 0m"
+            android:textSize="42sp"
+            android:textColor="#111111"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtToday"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="2dp"
+            android:text="Today"
+            android:textSize="16sp"
+            android:textColor="#888888" />
+
+        <!-- ══════════════════════════════════════
+             DAY SELECTOR  (pill-highlighted)
+        ══════════════════════════════════════ -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="16dp"
+            android:scrollbars="none"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/dayMon"
+                    android:layout_width="52dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="Mon"
+                    android:textColor="#777777"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="2dp" />
+
+                <TextView
+                    android:id="@+id/dayTue"
+                    android:layout_width="52dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="Tue"
+                    android:textColor="#777777"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="2dp" />
+
+                <TextView
+                    android:id="@+id/dayWed"
+                    android:layout_width="52dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="Wed"
+                    android:textColor="#777777"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="2dp" />
+
+                <TextView
+                    android:id="@+id/dayThu"
+                    android:layout_width="52dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="Thu"
+                    android:textColor="#777777"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="2dp" />
+
+                <TextView
+                    android:id="@+id/dayFri"
+                    android:layout_width="52dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="Fri"
+                    android:textColor="#777777"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="2dp" />
+
+                <TextView
+                    android:id="@+id/daySat"
+                    android:layout_width="52dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="Sat"
+                    android:textColor="#777777"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="2dp" />
+
+                <TextView
+                    android:id="@+id/daySun"
+                    android:layout_width="52dp"
+                    android:layout_height="38dp"
+                    android:gravity="center"
+                    android:text="Sun"
+                    android:textColor="#777777"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- ══════════════════════════════════════
+             BAR CHART CARD
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="12dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#FFFFFF">
+
+            <com.github.mikephil.charting.charts.BarChart
+                android:id="@+id/barChart"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp" />
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             SET TIMERS CARD
+        ══════════════════════════════════════ -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardTimer"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginTop="14dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="#DDE3FF">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@android:drawable/ic_lock_idle_alarm"
+                    app:tint="#333333" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="Set timers for apps"
+                    android:textSize="16sp"
+                    android:textColor="#111111" />
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@android:drawable/ic_media_next"
+                    app:tint="#AAAAAA" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- ══════════════════════════════════════
+             APP LIST
+        ══════════════════════════════════════ -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerApps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:nestedScrollingEnabled="false"
+            tools:listitem="@layout/item_app_usage" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

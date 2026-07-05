@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="100dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#0E2240"
+    android:padding="10dp"
+    android:layout_marginEnd="10dp">
+
+    <!-- APP ICON -->
+    <ImageView
+        android:id="@+id/app_icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginBottom="4dp"/>
+
+    <!-- APP NAME -->
+    <TextView
+        android:id="@+id/app_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="App"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:layout_marginTop="4dp"/>
+
+    <!-- USAGE TEXT (🔥 THIS FIXES YOUR ERROR) -->
+    <TextView
+        android:id="@+id/app_usage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0m / 2h"
+        android:textColor="#4CAF50"
+        android:textSize="10sp"
+        android:layout_marginTop="2dp"/>
+
+</LinearLayout>

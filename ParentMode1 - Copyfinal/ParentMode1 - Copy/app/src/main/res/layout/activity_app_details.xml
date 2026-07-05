@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111318"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="32dp">
+
+        <!-- ── App name header ── -->
+        <TextView
+            android:id="@+id/tv_app_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="YouTube"
+            android:textColor="#E3E6EF"
+            android:textSize="34sp"
+
+            android:fontWeight="400"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="24dp" />
+
+        <!-- ── Chip row: Screen time + Daily ── -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical">
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Screen time"
+                android:textColor="#C2D6FF"
+                android:textSize="14sp"
+                app:chipBackgroundColor="#292D36"
+                app:chipStrokeWidth="0dp"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconTint="#C2D6FF"
+                app:chipIconSize="18dp"
+                style="@style/Widget.MaterialComponents.Chip.Action" />
+
+            <com.google.android.material.chip.Chip
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Daily"
+                android:textColor="#C2D6FF"
+                android:textSize="14sp"
+                android:layout_marginStart="10dp"
+                app:chipBackgroundColor="#292D36"
+                app:chipStrokeWidth="0dp"
+                app:chipIcon="@drawable/ic_arrow_drop_down"
+                app:chipIconTint="#C2D6FF"
+                app:chipIconSize="18dp"
+                style="@style/Widget.MaterialComponents.Chip.Action" />
+        </LinearLayout>
+
+        <!-- ── Total time for today ── -->
+        <TextView
+            android:id="@+id/tv_total_time"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="0 min"
+            android:textColor="#E3E6EF"
+            android:textSize="44sp"
+
+            android:fontWeight="300"
+            android:gravity="center"
+            android:letterSpacing="-0.03"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Today"
+            android:textColor="#8B9AB3"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginTop="2dp" />
+
+        <!-- ── Weekly bar chart ── -->
+        <com.github.mikephil.charting.charts.BarChart
+            android:id="@+id/chart_weekly"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="20dp" />
+
+        <!-- ── Date nav row ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="4dp"
+            android:padding="8dp">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_chevron_left"
+                app:tint="#8B9AB3"
+                android:padding="4dp" />
+
+            <TextView
+                android:id="@+id/tv_date_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wed, Apr 22"
+                android:textColor="#E3E6EF"
+                android:textSize="15sp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_chevron_right"
+                app:tint="#8B9AB3"
+                android:alpha="0.4"
+                android:padding="4dp" />
+        </LinearLayout>
+
+        <!-- ── Hourly bar chart ── -->
+        <com.github.mikephil.charting.charts.BarChart
+            android:id="@+id/chart_hourly"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp" />
+
+        <!-- ── Divider ── -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#2A2F3A"
+            android:layout_marginTop="16dp" />
+
+        <!-- ── Show app dashboard row ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_bar_chart"
+                app:tint="#7AB3F5" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Show app dashboard"
+                android:textColor="#E3E6EF"
+                android:textSize="16sp"
+                android:layout_marginStart="14dp" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_open_in_new"
+                app:tint="#8B9AB3" />
+        </LinearLayout>
+
+        <!-- ── Settings label ── -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textColor="#7AB3F5"
+            android:textSize="14sp"
+
+            android:fontWeight="500"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- ── App timer row ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_timer"
+                app:tint="#8B9AB3" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginStart="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="App timer"
+                    android:textColor="#E3E6EF"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tv_timer_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="No timer"
+                    android:textColor="#8B9AB3"
+                    android:textSize="13sp"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ── Manage notifications row ── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="16dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?attr/selectableItemBackground">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_notifications"
+                app:tint="#8B9AB3" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Manage notifications"
+                android:textColor="#E3E6EF"
+                android:textSize="16sp"
+                android:layout_marginStart="14dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

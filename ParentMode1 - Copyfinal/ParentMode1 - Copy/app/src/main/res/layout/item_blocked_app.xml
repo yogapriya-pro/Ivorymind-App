@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:background="#FFFFFF"
+    android:padding="12dp"
+    android:layout_marginBottom="10dp"
+    android:elevation="6dp"
+    android:layout_marginStart="2dp"
+    android:layout_marginEnd="2dp"
+    android:layout_marginTop="2dp"
+    android:gravity="center_vertical">
+
+    <!-- APP ICON -->
+    <ImageView
+        android:id="@+id/imgAppIcon"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginEnd="12dp"
+        android:src="@mipmap/ic_launcher"/>
+
+    <!-- TEXT AREA -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <!-- APP NAME -->
+        <TextView
+            android:id="@+id/tvAppName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Instagram"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#111827"/>
+
+        <!-- USAGE -->
+        <TextView
+            android:id="@+id/tvUsage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Used: 75 min / 60 min limit"
+            android:textSize="13sp"
+            android:textColor="#6B7280"
+            android:layout_marginTop="2dp"/>
+
+        <!-- BLOCK TIME -->
+        <TextView
+            android:id="@+id/tvBlockedTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⛔ Blocked: 10 min remaining"
+            android:textSize="13sp"
+            android:textColor="#EF4444"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+
+    <!-- STATUS BUTTON -->
+    <Button
+        android:id="@+id/btnStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:text="BLOCKED"
+        android:textSize="12sp"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#EF4444"/>
+</LinearLayout>

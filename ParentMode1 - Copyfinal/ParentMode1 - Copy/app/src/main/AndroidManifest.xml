@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ================= PERMISSIONS ================= -->
+
+    <!-- Usage access -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Internet + Firebase -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Boot + alarms -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <!-- Detect installed apps -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <!-- Required queries (Android 11+) -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+        </intent>
+    </queries>
+
+    <!-- ================= APPLICATION ================= -->
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="IvoryMind"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
+
+        <!-- WorkManager -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup" />
+        </provider>
+
+        <!-- ================= LAUNCHER ================= -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- ================= AUTH ================= -->
+        <activity android:name=".LoginActivity" android:exported="true" />
+
+        <!-- ================= DASHBOARDS ================= -->
+        <activity android:name=".StudentDashboardActivity" android:exported="false" />
+        <activity android:name=".ParentDashboardActivity" android:exported="false" />
+        <activity android:name=".socialapp.SocialDashboardActivity" android:exported="false" />
+
+        <!-- ================= CORE PAGES ================= -->
+        <activity android:name=".MainActivity" android:exported="false" />
+
+        <activity android:name=".HomeActivity" android:exported="false" />
+        <activity android:name=".UseActivity" android:exported="false" />
+        <activity android:name=".UsageActivity" android:exported="false" />
+        <activity android:name=".analytics.DigitalWellbeingActivity" android:exported="false" />
+        <activity android:name=".analytics.WeeklyDetailActivity" android:exported="false" />
+        <activity android:name=".DetailedReportActivity" android:exported="false" />
+        <activity android:name=".AppActivity" android:exported="false" />
+
+        <!-- ================= FEATURES ================= -->
+        <activity android:name=".ProductiveActivity" android:exported="false" />
+        <activity android:name=".InsightsActivity" android:exported="false" />
+        <activity android:name=".RewardsActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
+        <activity android:name=".todo.TodoActivity" android:exported="false" />
+        <activity android:name=".NightUsageActivity" android:exported="false" />
+        <activity android:name=".AppBlockerActivity" android:exported="false" />
+        <activity android:name=".NotificationActivity" android:exported="false" />
+
+        <activity android:name=".EditProfileActivity" android:exported="false" />
+
+        <!-- ================= APP DETAILS ================= -->
+        <activity
+            android:name=".AppActivityDetailsActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".AppDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".AppActivityDetailsActivity" />
+
+        <!-- ================= SERVICES ================= -->
+
+
+        <service
+            android:name=".firebase.ParentModeMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Accessibility Service -->
+        <service
+            android:name=".accessibility.AppBlockerService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_config" />
+        </service>
+
+        <!-- ================= RECEIVERS ================= -->
+        <receiver
+            android:name=".receiver.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".todo.TodoReminderReceiver"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

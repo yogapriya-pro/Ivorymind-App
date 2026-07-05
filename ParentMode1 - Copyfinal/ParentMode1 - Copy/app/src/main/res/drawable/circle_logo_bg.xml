@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/circle_logo_bg.xml -->
+<!-- Circular navy/dark blue gradient background for the logo icon -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+
+    <gradient
+        android:type="radial"
+        android:gradientRadius="100%"
+        android:startColor="#1A3A8F"
+        android:centerColor="#0D237A"
+        android:endColor="#091563" />
+
+    <stroke
+        android:width="3dp"
+        android:color="#2D52B8" />
+
+</shape>

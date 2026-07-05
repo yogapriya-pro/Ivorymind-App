@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:background="#1E293B"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏆 Rewards Dashboard"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:id="@+id/tvRiskLevel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="AI Analysis"
+                android:textSize="14sp"
+                android:textColor="#CBD5E1"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
+
+        <!-- POINTS -->
+        <TextView
+            android:id="@+id/tvPoints"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:gravity="center_vertical"
+            android:padding="16dp"
+            android:text="⭐ Points: 0"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:background="#334155"
+            android:layout_marginTop="16dp"/>
+
+        <!-- COINS -->
+        <TextView
+            android:id="@+id/tvCoins"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:gravity="center_vertical"
+            android:padding="16dp"
+            android:text="💰 Coins: 0"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:background="#334155"
+            android:layout_marginTop="12dp"/>
+
+        <!-- STREAK -->
+        <TextView
+            android:id="@+id/tvStreak"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:gravity="center_vertical"
+            android:padding="16dp"
+            android:text="🔥 Streak: 0 days"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:background="#334155"
+            android:layout_marginTop="12dp"/>
+
+        <!-- ACHIEVEMENTS -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🎯 Achievements"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:layout_marginTop="16dp"/>
+
+        <TextView
+            android:id="@+id/tvAchievements"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No achievements yet"
+            android:textColor="#CBD5E1"
+            android:paddingTop="8dp"/>
+
+        <!-- AI REWARD -->
+        <TextView
+            android:id="@+id/tvAIReward"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🤖 AI Reward"
+            android:textColor="#FFFFFF"
+            android:padding="16dp"
+            android:background="#0EA5E9"
+            android:layout_marginTop="16dp"/>
+
+        <!-- BUTTON -->
+        <Button
+            android:id="@+id/btnEarn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Earn Reward"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="#22C55E"
+            android:layout_marginTop="16dp"/>
+
+    </LinearLayout>
+</ScrollView>

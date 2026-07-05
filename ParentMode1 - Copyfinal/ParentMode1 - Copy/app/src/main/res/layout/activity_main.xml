@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F5F5F5">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="IvoryMind"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#1A1A1A"
+        android:layout_marginBottom="8dp"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Student mobile usage tracker"
+        android:textSize="14sp"
+        android:textColor="#666666"
+        android:layout_marginBottom="48dp"/>
+
+    <!-- Role selection layout -->
+    <LinearLayout
+        android:id="@+id/layoutRoleSelect"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="I am a..."
+            android:textSize="16sp"
+            android:textColor="#444444"
+            android:layout_marginBottom="24dp"/>
+
+        <Button
+            android:id="@+id/btnParent"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Parent"
+            android:textSize="16sp"
+            android:backgroundTint="#1976D2"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnStudent"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Student"
+            android:textSize="16sp"
+            android:backgroundTint="#388E3C"/>
+
+    </LinearLayout>
+
+    <!-- Pairing layout (hidden by default) -->
+    <LinearLayout
+        android:id="@+id/layoutPairing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter your pairing code"
+            android:textSize="16sp"
+            android:textColor="#444444"
+            android:layout_marginBottom="16dp"/>
+
+        <EditText
+            android:id="@+id/etPairCode"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:hint="6-digit code"
+            android:inputType="number"
+            android:maxLength="6"
+            android:textSize="20sp"
+            android:gravity="center"
+            android:background="@android:drawable/edit_text"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btnSubmitCode"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Pair Device"
+            android:textSize="16sp"
+            android:backgroundTint="#1976D2"/>
+
+    </LinearLayout>
+
+</LinearLayout>
